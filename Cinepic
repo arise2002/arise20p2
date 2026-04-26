@@ -1,0 +1,218 @@
+print("🎬 RECOMENDADOR INTELIGENTE DE PELÍCULAS Y SERIES\n")
+
+estado = input("¿Cómo te sientes hoy? (feliz/triste/aburrido/estresado): ")
+compania = input("¿Estás solo o acompañado/a?: ")
+publico = input("¿Para quién es? (infantil/juvenil/adulto): ")
+formato = input("¿Qué prefieres? (película/serie): ")
+
+# =====================================================
+# 👶 INFANTIL
+# =====================================================
+
+infantil = {
+    "peliculas": [
+        (
+            "Toy Story",
+            1995,
+            "Disney+",
+            "Woody, Buzz Lightyear y el resto de juguetes viven una aventura cuando su mundo cambia al llegar un nuevo juguete. Aprenden amistad y cambio.",
+        ),
+        (
+            "Frozen",
+            2013,
+            "Disney+",
+            "Dos hermanas separadas por poderes de hielo deben reencontrarse para salvar su reino.",
+        ),
+        (
+            "Coco",
+            2017,
+            "Disney+",
+            "Miguel viaja al mundo de los muertos para descubrir su familia.",
+        ),
+        (
+            "El Rey León",
+            1994,
+            "Disney+",
+            "Simba debe reclamar su trono tras la traición de su tío.",
+        ),
+        ("Vaiana", 2016, "Disney+", "Una joven navega el océano para salvar su isla."),
+    ],
+    "series": [
+        (
+            "Bluey",
+            2018,
+            "Disney+",
+            "Una familia vive aventuras imaginativas y educativas.",
+        ),
+        ("Peppa Pig", 2004, "Netflix", "Vida cotidiana de una cerdita y su familia."),
+        ("Spidey", 2021, "Disney+", "Spider-Man versión infantil con amigos héroes."),
+    ],
+}
+
+# =====================================================
+# 🧑 JUVENIL
+# =====================================================
+
+juvenil = {
+    "peliculas": [
+        (
+            "Harry Potter",
+            2001,
+            "HBO Max",
+            "Harry descubre que es mago y entra en Hogwarts.",
+        ),
+        ("Crepúsculo", 2008, "Prime Video", "Amor entre vampiro y humana."),
+        (
+            "Los Juegos del Hambre",
+            2012,
+            "Prime Video",
+            "Supervivencia en un juego mortal.",
+        ),
+        ("Narnia", 2005, "Disney+", "Niños descubren un mundo mágico."),
+        ("Spider-Man", 2002, "Netflix", "Peter Parker obtiene poderes de araña."),
+    ],
+    "series": [
+        ("Stranger Things", 2016, "Netflix", "Dimensión paralela peligrosa."),
+        ("Outer Banks", 2020, "Netflix", "Búsqueda de un tesoro."),
+        ("Élite", 2018, "Netflix", "Crímenes en un instituto."),
+        ("Por 13 razones", 2017, "Netflix", "Bullying y consecuencias."),
+        ("Teen Wolf", 2011, "Prime Video", "Hombre lobo adolescente."),
+        ("The Rain", 2018, "Netflix", "Virus mortal tras la lluvia."),
+        ("The Society", 2019, "Netflix", "Adolescentes sin adultos."),
+        ("Riverdale", 2017, "Netflix", "Secretos en un pueblo."),
+        ("Emily in Paris", 2020, "Netflix", "Vida en París."),
+    ],
+}
+
+# =====================================================
+# 🧑 ADULTO - CLÁSICOS
+# =====================================================
+
+clasicas = {
+    "drama_cine_negro": [
+        ("Ciudadano Kane", 1941, "Filmin", "Vida de un magnate y su misterio final."),
+        ("Casablanca", 1942, "Filmin", "Amor imposible en guerra."),
+        ("El Padrino", 1972, "Netflix", "Mafia familiar."),
+        ("Perdición", 1944, "Filmin", "Crimen y traición."),
+        ("El crepúsculo de los dioses", 1950, "Filmin", "Hollywood decadente."),
+    ],
+    "thriller": [
+        ("Psicosis", 1960, "Filmin", "Motel con asesinato psicológico."),
+        ("Vértigo", 1958, "Filmin", "Obsesión peligrosa."),
+        ("La ventana indiscreta", 1954, "Filmin", "Sospecha de asesinato."),
+    ],
+    "western": [
+        ("Centauros del desierto", 1956, "Filmin", "Rescate en el oeste."),
+        ("Solo ante el peligro", 1952, "Filmin", "Sheriff solo."),
+        ("Río Bravo", 1959, "Filmin", "Defensa de un pueblo."),
+    ],
+    "cine_mudo": [
+        ("Tiempos modernos", 1936, "Filmin", "Crítica a la industrialización."),
+        ("El chico", 1921, "Filmin", "Relación emotiva."),
+        ("La quimera del oro", 1925, "Filmin", "Fiebre del oro."),
+    ],
+    "comedia": [
+        ("Luces de la ciudad", 1931, "Filmin", "Amor entre clases sociales."),
+        ("Cantando bajo la lluvia", 1952, "HBO Max", "Transición al cine sonoro."),
+        ("Sucedió una noche", 1934, "Filmin", "Comedia romántica."),
+    ],
+}
+
+# =====================================================
+# 🏛️ ÉPICO HISTÓRICO
+# =====================================================
+
+epico_historico = [
+    ("Ben-Hur", 1959, "HBO Max", "Venganza en Roma."),
+    ("Gladiator", 2000, "Netflix", "General traicionado."),
+    ("Cleopatra", 1963, "Disney+", "Reina de Egipto."),
+    ("Hércules", 1997, "Disney+", "Mitología griega."),
+    ("Sansón y Dalila", 1949, "Filmin", "Historia bíblica."),
+]
+
+# =====================================================
+# 🎭 MUSICALES
+# =====================================================
+
+musicales = [
+    ("Chicago", 2002, "Disney+", "Crimen y espectáculo."),
+    ("Mamma Mia!", 2008, "Prime Video", "Familia y música."),
+    ("Wicked", 2024, "Cines", "Brujas de Oz."),
+    ("Cabaret", 1972, "Filmin", "Berlín decadente."),
+    ("Moulin Rouge", 2001, "Prime Video", "Amor trágico."),
+]
+
+# =====================================================
+# 🎬 SAGAS
+# =====================================================
+
+sagas = [
+    ("Harry Potter", "2001-2011", "HBO Max", "Magia y Voldemort."),
+    ("Star Wars", "1977-2019", "Disney+", "Guerra galáctica."),
+    ("Fast and Furious", "2001-2023", "Prime Video", "Carreras y familia."),
+    ("Crepúsculo", "2008-2012", "Prime Video", "Amor vampírico."),
+    ("El Señor de los Anillos", "2001-2003", "Prime Video", "El anillo del poder."),
+    ("Misión Imposible", "1996-2023", "Netflix", "Espionaje extremo."),
+]
+
+# =====================================================
+# 🔥 HITS
+# =====================================================
+
+hits_nunca_fallan = [
+    ("Kill Bill", 2003, "Netflix", "Venganza de una asesina."),
+    ("El diablo viste de Prada", 2006, "Disney+", "Moda y ambición."),
+    ("El silencio de los corderos", 1991, "Filmin", "Atrapar a un asesino."),
+    ("Pretty Woman", 1990, "Netflix", "Amor inesperado."),
+    ("La Roca", 1996, "Prime Video", "Acción militar."),
+    ("James Bond 007", 1962, "Prime Video", "Espía internacional."),
+    ("Karate Kid", 1984, "Netflix", "Aprendizaje marcial."),
+    ("Gladiator", 2000, "Netflix", "Roma y venganza."),
+    ("La vida es bella", 1997, "Filmin", "Esperanza en guerra."),
+    ("El lobo de Wall Street", 2013, "Netflix", "Corrupción financiera."),
+    ("Rocky", 1976, "Prime Video", "Boxeo."),
+    ("Rambo", 1982, "Prime Video", "Supervivencia."),
+    ("Alien", 1979, "Disney+", "Terror espacial."),
+    ("Predator", 1987, "Disney+", "Caza alienígena."),
+    ("El Exorcista", 1973, "HBO Max", "Posesión demoníaca."),
+    ("El Resplandor", 1980, "HBO Max", "Hotel maldito."),
+    ("Hachiko", 2009, "Prime Video", "Lealtad eterna."),
+    ("Hansel y Gretel", 2013, "Netflix", "Brujas."),
+]
+
+# =====================================================
+# 🎥 DIRECTORES (CON PLATAFORMAS)
+# =====================================================
+
+directores = {
+    "Hitchcock": [
+        ("Psicosis", 1960, "Filmin", "Motel con terror psicológico."),
+        ("Vértigo", 1958, "Filmin", "Obsesión mortal."),
+        ("Los pájaros", 1963, "Filmin", "Ataques inexplicables."),
+    ],
+    "Spielberg": [
+        ("E.T.", 1982, "HBO Max", "Alien amistoso."),
+        ("Jurassic Park", 1993, "Netflix", "Dinosaurios."),
+        ("Tiburón", 1975, "Prime Video", "Tiburón asesino."),
+    ],
+    "Stephen King": [
+        ("It", 2017, "HBO Max", "Payaso terrorífico."),
+        ("El resplandor", 1980, "HBO Max", "Locura."),
+        ("Carrie", 1976, "Prime Video", "Poderes mentales."),
+    ],
+    "Scorsese": [
+        ("Taxi Driver", 1976, "Filmin", "Soledad urbana."),
+        ("El lobo de Wall Street", 2013, "Netflix", "Exceso."),
+        ("Uno de los nuestros", 1990, "HBO Max", "Mafia."),
+    ],
+    "Coppola": [
+        ("El padrino", 1972, "Netflix", "Mafia."),
+        ("Apocalypse Now", 1979, "Filmin", "Guerra Vietnam."),
+        ("Drácula", 1992, "HBO Max", "Vampiro."),
+    ],
+    "Álex de la Iglesia": [
+        ("El día de la bestia", 1995, "Filmin", "Apocalipsis."),
+        ("La comunidad", 2000, "Filmin", "Codicia."),
+        ("Perfectos desconocidos", 2017, "Netflix", "Secretos."),
+    ],
+}
